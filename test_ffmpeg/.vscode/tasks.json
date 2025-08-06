@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "clean", // 任务名称
+            "command": "make", // 命令
+            "args": ["clean"], // 相当于make clean
+            "type": "shell",
+            "options": {
+				"cwd": "${workspaceFolder}"
+			}
+        },
+        {
+            "label": "build-debug",
+            "command": "make",
+            "args": ["-j16"],
+            "type": "shell",
+            "options": {
+				"cwd": "${workspaceFolder}"
+			},
+            "dependsOn": [
+                "clean"
+            ],
+        },
+                {
+            "label": "build-install",
+            "command": "make",
+            "args": ["install"],
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }, 
+            "dependsOn": [
+                "build-debug"
+            ],
+        },
+        { 
+            "label": "build-all", 
+            "command": "make clean && make -j",
+            "args": [],
+            "type": "shell",
+            "dependsOn": [
+            //"build-install"
+            ],
+            "options": {
+				"cwd": "${workspaceFolder}"
+			}
+        }
+    ]
+}

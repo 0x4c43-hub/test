@@ -1,0 +1,7 @@
+test_ffmpeg/ffmpeg_sources/
+test_ffmpeg/ffmpeg_build/
+*.a
+*.o
+*.so
+fverify
+*.mp4
